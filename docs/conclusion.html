@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>一页结论 · A股半导体财报问答知识库 (FinReport RAG)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8.5mm 11mm 8mm 11mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 8.8pt;
+      line-height: 1.38;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 100%;
+    }
+    /* Header Banner */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-left h1 {
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      margin-bottom: 2px;
+    }
+    .header-left .sub {
+      font-size: 7.9pt;
+      color: #cbd5e1;
+    }
+    .score-box {
+      display: flex;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 4px 9px;
+      text-align: center;
+      min-width: 60px;
+    }
+    .kpi .num {
+      font-size: 12.5pt;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .kpi .lbl {
+      font-size: 7.2pt;
+      color: #e2e8f0;
+    }
+    .kpi-ok .num { color: #86efac; }
+    .kpi-warn .num { color: #fde047; }
+    .kpi-fail .num { color: #fca5a5; }
+
+    /* Meta strip */
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 4.5px 10px;
+      font-size: 7.8pt;
+      color: #334155;
+      margin-bottom: 7px;
+    }
+    .meta-strip b { color: #0f172a; }
+
+    /* Section Title */
+    h2 {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      border-left: 3.5px solid #2563eb;
+      padding-left: 7px;
+      margin: 6.5px 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h2 .tag {
+      font-size: 7.5pt;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      margin-bottom: 6px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 3.5px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    tr:nth-child(even) td {
+      background: #fafcff;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 7.3pt;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-warn { background: #fef9c3; color: #854d0e; }
+    .b-fail { background: #fee2e2; color: #991b1b; }
+
+    /* Two-column cards for Failures & Root Causes */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 7px 9px;
+      background: #ffffff;
+    }
+    .card-fail {
+      border-color: #fecaca;
+      background: #fffafa;
+    }
+    .card-warn {
+      border-color: #fde68a;
+      background: #fffdf5;
+    }
+    .card-root {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+    .card-title {
+      font-size: 8.7pt;
+      font-weight: 700;
+      margin-bottom: 3.5px;
+      color: #0f172a;
+    }
+    .card-fail .card-title { color: #991b1b; }
+    .card-warn .card-title { color: #92400e; }
+    .card-root .card-title { color: #1e3a8a; }
+    .card ul {
+      margin-left: 13px;
+      font-size: 8.1pt;
+      color: #334155;
+    }
+    .card li {
+      margin-bottom: 2.5px;
+    }
+    .card p {
+      font-size: 8.1pt;
+      color: #334155;
+    }
+
+    /* Roadmap strip */
+    .roadmap {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+    }
+    .step-box {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 6px;
+      padding: 6.5px 8.5px;
+    }
+    .step-box .st-h {
+      font-size: 8.4pt;
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 2.5px;
+    }
+    .step-box p {
+      font-size: 7.9pt;
+      color: #1e293b;
+    }
+
+    .footer {
+      margin-top: 7px;
+      padding-top: 5px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.4pt;
+      color: #64748b;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.8pt;
+      background: #f1f5f9;
+      padding: 0 3px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 顶部横幅 -->
+    <div class="header">
+      <div class="header-left">
+        <h1>一页结论：A股半导体 / AI算力财报问答知识库（FinReport RAG）</h1>
+        <div class="sub">12家上市公司2025年报全文（2,827页 / 7,500切块） · FAISS(bge-m3) + Jieba BM25 混合检索 · 本地 Ollama(qwen2.5:7b)</div>
+      </div>
+      <div class="score-box">
+        <div class="kpi kpi-ok"><div class="num">5/10</div><div class="lbl">完全正确</div></div>
+        <div class="kpi kpi-warn"><div class="num">3/10</div><div class="lbl">部分正确</div></div>
+        <div class="kpi kpi-fail"><div class="num">2/10</div><div class="lbl">全景翻车</div></div>
+      </div>
+    </div>
+
+    <!-- 语料与架构速览 -->
+    <div class="meta-strip">
+      <span><b>数据源：</b>巨潮资讯 <code>cninfo.com.cn</code>（中芯/寒武纪/海光/北方华创/中微/韦尔/兆易/澜起/长电/华润微/紫光国微/拓荆）</span>
+      <span><b>切块结构：</b>正文 3,909 + 按行列还原 Markdown 表格 3,591（附公司/章节/页码/单位）</span>
+    </div>
+
+    <!-- 一、哪类题答得好 -->
+    <h2>一、哪类题答得好？（单公司查表与多表联合表现优异） <span class="tag">Q01–Q05 全对 · 命中率 100%</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%;">高表现题型</th>
+          <th style="width:20%;">代表评测题</th>
+          <th style="width:27%;">实测结果与出处表现</th>
+          <th style="width:33%;">核心工程支撑</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>单公司核心财务表</b><br>（含千元单位陷阱）</td>
+          <td>Q01 中芯国际营收/净利<br>Q03 海光分产品毛利率</td>
+          <td><span class="badge b-ok">完全正确</span> Top-1 命中 P.8/P.32 表格，准确识别中芯国际 <code>单位：千元</code>（67,323,192千元）</td>
+          <td><code>pdfplumber</code> 行列还原 + 自动提取表前 65pt 标题与币种/单位说明，避开“千元当元”经典陷阱</td>
+        </tr>
+        <tr>
+          <td><b>单公司跨页双表联合</b></td>
+          <td>Q02 寒武纪研发+人员<br>Q04 北方华创客户双表</td>
+          <td><span class="badge b-ok">完全正确</span> P.22+P.24、P.34 两张表稳居 Top-2，四项指标零误差，出处 <code>[1][2]</code> 精准分流</td>
+          <td><code>bge-m3</code> 语义 + Jieba 金融词典 BM25 形成 RRF 互补（两路分列 #1/#2，融合双双登顶）</td>
+        </tr>
+        <tr>
+          <td><b>复杂排版双模态互补</b></td>
+          <td>Q05 紫光国微营收/净利/研发占比</td>
+          <td><span class="badge b-ok">完全正确</span> P.7 表格虽含深交所空列偏移，但全部数值精准无误</td>
+          <td>混合检索同时召回 P.14 经营综述正文与 P.17 研发表，“正文 + 表格”冗余校验兜底</td>
+        </tr>
+        <tr>
+          <td><b>定向 2~3 家横向对比</b></td>
+          <td>Q08 北方华创/中微/拓荆设备三强</td>
+          <td><span class="badge b-warn">部分正确</span> 北方华创/中微全对且表格规整；拓荆缺数时如实拒答未编造</td>
+          <td>多公司实体识别 + 均衡名额分配（消融实测：关闭均衡后中微公司直接 0 块漏召）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 二、哪类题翻车 -->
+    <h2>二、哪类题容易翻车或出现瑕疵？（跨公司全景聚合与 7B 数值推理短板） <span class="tag">Q06–Q10 错因实录</span></h2>
+    <div class="grid-2">
+      <div class="card card-fail">
+        <div class="card-title">严重翻车：12 家全库全景排序 &amp; 全集排查归因（Q09、Q10）</div>
+        <ul>
+          <li><b>Q09 全库研发占比排序：</b>漏召真实第 2 名中微公司（30.23%）与拓荆；长电科技被 P.9 伪表格干扰，导致 7B 把相邻块紫光国微 2024 年的 <code>23.33%</code> 串用到长电科技（实为 5.37%）；最终排序输出 <code>18.49% &gt; 8.2% &gt; 16.77% &gt; 23.33%</code> 连数字大小都排错。</li>
+          <li><b>Q10 全库亏损/下滑排查：</b>12 家 2025 年全员盈利，模型却因“扭亏为盈”字样把寒武纪塞进“亏损公司”并自相矛盾；把同比大增 36.3% 的中芯国际误列“下滑”且单位错读为万元；华润微/长电误召分季度表冒充年度同比，漏掉北方华创（-1.77%）。</li>
+        </ul>
+      </div>
+      <div class="card card-warn">
+        <div class="card-title">局部瑕疵：模板噪声 / 数字口误 / 相似表抢位（Q06、Q07、Q08）</div>
+        <ul>
+          <li><b>Q06 中微公司风险归纳：</b>核心风险全部覆盖，但机械摘录了年报勾选框已标 <code>√不适用</code> 的“尚未盈利风险”，并混入审计报告通用模板句。</li>
+          <li><b>Q07 澜起科技存货变动：</b>召回 100% 精准（P.66/P.70/P.72），但 7B 模型在转述 <code>154.44%</code> 时两处丢掉首位 <code>1</code> 口误成 <code>54.44%</code>，前后自相矛盾。</li>
+          <li><b>Q08 拓荆科技缺数：</b>复合查询被拓荆 P.66“主要子公司表”和 P.14“分季度表”抢占名额，挤掉了 P.12 年度主表与 P.51 研发表。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 三、为什么翻车（三层根因拆解） -->
+    <h2>三、为什么会翻车？（文档解析 → 检索召回 → 7B 生成 三层根因拆解）</h2>
+    <div class="grid-3">
+      <div class="card card-root">
+        <div class="card-title">1. 解析层：版式异构与伪表格噪声</div>
+        <ul>
+          <li><b>装饰框误判为表：</b>长电科技 P.9 带边框行业段落被误拆为 46 列畸形表格，挤占真实研发表召回位。</li>
+          <li><b>深交所空列偏移：</b>紫光国微等导出 PDF 含隐藏占位列与跨行拆字。</li>
+          <li><b>模板噪声未清洗：</b>年报 <code>□适用√不适用</code> 固定栏与审计套话干扰高分召回。</li>
+        </ul>
+      </div>
+      <div class="card card-root">
+        <div class="card-title">2. 检索层：Top-K 与全景任务本质冲突</div>
+        <ul>
+          <li><b>全局 Top-K 马太效应：</b>消融对比显示，无均衡策略时 Q08 中微 0 块、Q09/Q10 仅覆 8/12 家（连研发第 1 海光都漏召）。</li>
+          <li><b>表型同构抢位：</b>年度主表、分季度表、子公司表字段词高度重合，每家仅 1~2 块预算极易召错表。</li>
+          <li><b>多跳归因断链：</b>全景排查 + 原因解释至少需 24 块高纯证据，超出单轮预算。</li>
+        </ul>
+      </div>
+      <div class="card card-root">
+        <div class="card-title">3. 生成层：本地 7B 长上下文数值短板</div>
+        <ul>
+          <li><b>跨块数值串扰：</b>16 块并排输入时，模型把紫光国微 <code>23.33%</code> 错贴到缺数的长电科技名下。</li>
+          <li><b>排序与算术弱：</b>纯自回归解码易丢位（154%→54%）且不擅长多浮点数排序。</li>
+          <li><b>前提顺从幻觉：</b>面对“有没有亏损”提问，见到“扭亏”词根就强行附和存在亏损。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 四、下一代工程改进路线 -->
+    <h2>四、下一代生产级改进路线（如何把全景题从 20% 提升至 95%+）</h2>
+    <div class="roadmap">
+      <div class="step-box">
+        <div class="st-h">① 解析清洗 + 表类型打标</div>
+        <p>增加伪表格过滤器（列数 &gt;15 且含大段中文句号降级为正文）、剥离 <code>√不适用</code> 模板项，并为每张表标注 <code>年度主表 / 分季度表 / 研发表 / 子公司表</code>，根治表型抢位。</p>
+      </div>
+      <div class="step-box">
+        <div class="st-h">② 子查询拆解 + Cross-Encoder 重排</div>
+        <p>对多公司复合对比题（Q08）按“公司 × 指标”拆分为独立子查询分别召回，并引入 <code>bge-reranker-v2-m3</code> 精排，彻底消除多意图词频稀释。</p>
+      </div>
+      <div class="step-box">
+        <div class="st-h">③ 核心宽表结构化 + Text-to-SQL</div>
+        <p>全景排序/筛选/极值（Q09/Q10）本质是 <b>OLAP 查询</b>而非语义检索：入库时抽取 12 家固定财务指标为 SQLite 宽表，代码精确排序计算后再由 LLM 检索归因正文。</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>FinReport RAG · A 股半导体 / AI 算力 12 家公司 2025 年报知识库评测总结</span>
+      <span>评测环境：RTX 3060 12GB · Ollama qwen2.5:7b + bge-m3 · FAISS + Jieba BM25 · 完整日志见 docs/eval_records.md</span>
+    </div>
+  </div>
+</body>
+</html>
