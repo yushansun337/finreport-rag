@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A股半导体财报问答知识库 · FinReport RAG</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">FR</div>
+      <div>
+        <h1>A股半导体 / AI算力财报问答知识库</h1>
+        <p class="subtitle">12 家上市公司 2025 年报全文 · 表格按行列还原 · FAISS 向量 + BM25 混合检索 · 本地 Ollama 溯源问答</p>
+      </div>
+    </div>
+    <div class="status-pills" id="statusPills">
+      <span class="pill pill-loading">正在加载知识库状态...</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 左侧主问答区 -->
+    <section class="qa-panel">
+      <div class="controls-card">
+        <div class="control-row">
+          <div class="control-group">
+            <label for="companyFilter">公司范围</label>
+            <select id="companyFilter">
+              <option value="">自动识别 / 全部 12 家公司</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="retrievalMode">检索方式</label>
+            <select id="retrievalMode">
+              <option value="hybrid" selected>混合检索 (Vector + BM25 RRF)</option>
+              <option value="vector">仅向量检索 (BGE-M3)</option>
+              <option value="bm25">仅关键词检索 (Jieba BM25)</option>
+            </select>
+          </div>
+          <div class="control-group control-small">
+            <label for="topK">召回块数</label>
+            <select id="topK">
+              <option value="6">Top 6</option>
+              <option value="8" selected>Top 8</option>
+              <option value="12">Top 12</option>
+              <option value="16">Top 16</option>
+            </select>
+          </div>
+          <div class="control-group control-checkbox">
+            <label class="checkbox-label" title="针对多公司对比或全行业全景题，自动为多家公司均衡分配召回名额">
+              <input type="checkbox" id="panoramicBalance" checked />
+              <span>跨公司均衡召回</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="input-wrap">
+          <textarea
+            id="questionInput"
+            rows="3"
+            placeholder="请输入财报问题，例如：中芯国际2025年的营业收入和归母净利润分别是多少？或：对比北方华创、中微公司、拓荆科技三家的营收与研发投入占比..."
+          ></textarea>
+          <div class="input-actions">
+            <span class="hint">按 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 快速提问</span>
+            <button id="askBtn" class="btn-primary">提问并溯源</button>
+          </div>
+        </div>
+
+        <div class="presets">
+          <span class="presets-label">快捷示例题：</span>
+          <div class="preset-chips" id="presetChips"></div>
+        </div>
+      </div>
+
+      <!-- 答案展示区 -->
+      <div class="answer-card" id="answerCard">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-badge">READY</div>
+          <h2>向 12 家半导体龙头年报提问</h2>
+          <p>支持精确财务表格查询、研发与客户集中度提取、风险因素归纳，以及跨公司多维对比。每条关键结论都会附带可点击的 <code>[出处编号]</code>，直接定位到公司、章节与 PDF 页码。</p>
+          <div class="company-grid" id="companyGrid"></div>
+        </div>
+
+        <div class="loading-state hidden" id="loadingState">
+          <div class="spinner"></div>
+          <div>
+            <div class="loading-title">正在执行双路混合检索并调用本地 Ollama 生成答案...</div>
+            <div class="loading-sub">FAISS 语义匹配 + BM25 精确关键词召回 → RRF 融合排序 → LLM 溯源作答</div>
+          </div>
+        </div>
+
+        <div class="answer-content hidden" id="answerContent">
+          <div class="answer-meta" id="answerMeta"></div>
+          <div class="answer-question" id="answerQuestion"></div>
+          <div class="markdown-body" id="answerBody"></div>
+          <div class="citation-summary" id="citationSummary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧出处证据区 -->
+    <aside class="evidence-panel">
+      <div class="evidence-header">
+        <div>
+          <h2>召回证据与出处溯源</h2>
+          <p id="evidenceSub">提问后将在此展示命中的原文切块与还原表格（含公司、章节、页码与双路得分）</p>
+        </div>
+        <span class="badge-count" id="evidenceCount">0 条</span>
+      </div>
+      <div class="evidence-list" id="evidenceList">
+        <div class="evidence-placeholder">
+          暂无召回记录。点击左侧任意示例题或输入问题开始检索。
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

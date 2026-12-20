@@ -1,0 +1,201 @@
+[
+  {
+    "code": "688981",
+    "name": "中芯国际",
+    "sec_name": "中芯国际",
+    "aliases": [
+      "中芯国际",
+      "SMIC",
+      "688981"
+    ],
+    "exchange": "sse",
+    "subsector": "晶圆代工",
+    "year": 2025,
+    "report_title": "中芯国际2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225037057.PDF",
+    "local_path": "data/raw_pdfs/688981_中芯国际_2025年年度报告.pdf",
+    "file_size_bytes": 1697396
+  },
+  {
+    "code": "688256",
+    "name": "寒武纪",
+    "sec_name": "寒武纪",
+    "aliases": [
+      "寒武纪",
+      "寒武纪-U",
+      "688256"
+    ],
+    "exchange": "sse",
+    "subsector": "AI算力芯片",
+    "year": 2025,
+    "report_title": "2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-03-13/1225007336.PDF",
+    "local_path": "data/raw_pdfs/688256_寒武纪_2025年年度报告.pdf",
+    "file_size_bytes": 1531788
+  },
+  {
+    "code": "688041",
+    "name": "海光信息",
+    "sec_name": "海光信息",
+    "aliases": [
+      "海光信息",
+      "海光",
+      "688041"
+    ],
+    "exchange": "sse",
+    "subsector": "CPU与DCU算力芯片",
+    "year": 2025,
+    "report_title": "海光信息技术股份有限公司2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-08/1225083088.PDF",
+    "local_path": "data/raw_pdfs/688041_海光信息_2025年年度报告.pdf",
+    "file_size_bytes": 1953281
+  },
+  {
+    "code": "002371",
+    "name": "北方华创",
+    "sec_name": "北方华创",
+    "aliases": [
+      "北方华创",
+      "002371"
+    ],
+    "exchange": "szse",
+    "subsector": "半导体设备",
+    "year": 2025,
+    "report_title": "2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225122918.PDF",
+    "local_path": "data/raw_pdfs/002371_北方华创_2025年年度报告.pdf",
+    "file_size_bytes": 1858616
+  },
+  {
+    "code": "688012",
+    "name": "中微公司",
+    "sec_name": "中微公司",
+    "aliases": [
+      "中微公司",
+      "中微半导体",
+      "688012"
+    ],
+    "exchange": "sse",
+    "subsector": "刻蚀与薄膜设备",
+    "year": 2025,
+    "report_title": "2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062431.PDF",
+    "local_path": "data/raw_pdfs/688012_中微公司_2025年年度报告.pdf",
+    "file_size_bytes": 9165875
+  },
+  {
+    "code": "603501",
+    "name": "韦尔股份",
+    "sec_name": "豪威集团",
+    "aliases": [
+      "韦尔股份",
+      "豪威集团",
+      "603501"
+    ],
+    "exchange": "sse",
+    "subsector": "CMOS图像传感器",
+    "year": 2025,
+    "report_title": "2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225055056.PDF",
+    "local_path": "data/raw_pdfs/603501_韦尔股份_2025年年度报告.pdf",
+    "file_size_bytes": 4322696
+  },
+  {
+    "code": "603986",
+    "name": "兆易创新",
+    "sec_name": "兆易创新",
+    "aliases": [
+      "兆易创新",
+      "603986"
+    ],
+    "exchange": "sse",
+    "subsector": "存储芯片与MCU",
+    "year": 2025,
+    "report_title": "兆易创新2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225061352.PDF",
+    "local_path": "data/raw_pdfs/603986_兆易创新_2025年年度报告.pdf",
+    "file_size_bytes": 3970460
+  },
+  {
+    "code": "688008",
+    "name": "澜起科技",
+    "sec_name": "澜起科技",
+    "aliases": [
+      "澜起科技",
+      "澜起",
+      "688008"
+    ],
+    "exchange": "sse",
+    "subsector": "内存接口与AI互连芯片",
+    "year": 2025,
+    "report_title": "澜起科技2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225057736.PDF",
+    "local_path": "data/raw_pdfs/688008_澜起科技_2025年年度报告.pdf",
+    "file_size_bytes": 3717668
+  },
+  {
+    "code": "600584",
+    "name": "长电科技",
+    "sec_name": "长电科技",
+    "aliases": [
+      "长电科技",
+      "600584"
+    ],
+    "exchange": "sse",
+    "subsector": "先进封装测试",
+    "year": 2025,
+    "report_title": "江苏长电科技股份有限公司2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225091498.PDF",
+    "local_path": "data/raw_pdfs/600584_长电科技_2025年年度报告.pdf",
+    "file_size_bytes": 1764302
+  },
+  {
+    "code": "688396",
+    "name": "华润微",
+    "sec_name": "华润微",
+    "aliases": [
+      "华润微",
+      "华润微电子",
+      "688396"
+    ],
+    "exchange": "sse",
+    "subsector": "功率半导体IDM",
+    "year": 2025,
+    "report_title": "2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225190439.PDF",
+    "local_path": "data/raw_pdfs/688396_华润微_2025年年度报告.pdf",
+    "file_size_bytes": 1950260
+  },
+  {
+    "code": "002049",
+    "name": "紫光国微",
+    "sec_name": "紫光国微",
+    "aliases": [
+      "紫光国微",
+      "002049"
+    ],
+    "exchange": "szse",
+    "subsector": "特种集成电路与安全芯片",
+    "year": 2025,
+    "report_title": "2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225133393.PDF",
+    "local_path": "data/raw_pdfs/002049_紫光国微_2025年年度报告.pdf",
+    "file_size_bytes": 3988854
+  },
+  {
+    "code": "688072",
+    "name": "拓荆科技",
+    "sec_name": "拓荆科技",
+    "aliases": [
+      "拓荆科技",
+      "688072"
+    ],
+    "exchange": "sse",
+    "subsector": "薄膜沉积设备",
+    "year": 2025,
+    "report_title": "2025年年度报告",
+    "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225222226.PDF",
+    "local_path": "data/raw_pdfs/688072_拓荆科技_2025年年度报告.pdf",
+    "file_size_bytes": 3143304
+  }
+]

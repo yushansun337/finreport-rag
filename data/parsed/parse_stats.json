@@ -1,0 +1,142 @@
+{
+  "companies": 12,
+  "total_pages": 2827,
+  "total_chunks": 7500,
+  "total_table_chunks": 3591,
+  "total_text_chunks": 3909,
+  "total_elapsed_sec": 34.78,
+  "per_company": [
+    {
+      "code": "688981",
+      "company": "中芯国际",
+      "year": 2025,
+      "pages": 232,
+      "raw_tables": 274,
+      "text_chunks": 329,
+      "table_chunks": 287,
+      "total_chunks": 616,
+      "elapsed_sec": 15.02
+    },
+    {
+      "code": "688256",
+      "company": "寒武纪",
+      "year": 2025,
+      "pages": 219,
+      "raw_tables": 268,
+      "text_chunks": 318,
+      "table_chunks": 280,
+      "total_chunks": 598,
+      "elapsed_sec": 15.1
+    },
+    {
+      "code": "688041",
+      "company": "海光信息",
+      "year": 2025,
+      "pages": 231,
+      "raw_tables": 267,
+      "text_chunks": 349,
+      "table_chunks": 276,
+      "total_chunks": 625,
+      "elapsed_sec": 15.14
+    },
+    {
+      "code": "002371",
+      "company": "北方华创",
+      "year": 2025,
+      "pages": 233,
+      "raw_tables": 374,
+      "text_chunks": 325,
+      "table_chunks": 381,
+      "total_chunks": 706,
+      "elapsed_sec": 16.7
+    },
+    {
+      "code": "688012",
+      "company": "中微公司",
+      "year": 2025,
+      "pages": 259,
+      "raw_tables": 286,
+      "text_chunks": 301,
+      "table_chunks": 300,
+      "total_chunks": 601,
+      "elapsed_sec": 14.93
+    },
+    {
+      "code": "603501",
+      "company": "韦尔股份",
+      "year": 2025,
+      "pages": 280,
+      "raw_tables": 275,
+      "text_chunks": 380,
+      "table_chunks": 301,
+      "total_chunks": 681,
+      "elapsed_sec": 17.67
+    },
+    {
+      "code": "603986",
+      "company": "兆易创新",
+      "year": 2025,
+      "pages": 219,
+      "raw_tables": 295,
+      "text_chunks": 327,
+      "table_chunks": 307,
+      "total_chunks": 634,
+      "elapsed_sec": 19.06
+    },
+    {
+      "code": "688008",
+      "company": "澜起科技",
+      "year": 2025,
+      "pages": 248,
+      "raw_tables": 262,
+      "text_chunks": 344,
+      "table_chunks": 278,
+      "total_chunks": 622,
+      "elapsed_sec": 15.69
+    },
+    {
+      "code": "600584",
+      "company": "长电科技",
+      "year": 2025,
+      "pages": 221,
+      "raw_tables": 299,
+      "text_chunks": 290,
+      "table_chunks": 320,
+      "total_chunks": 610,
+      "elapsed_sec": 15.02
+    },
+    {
+      "code": "688396",
+      "company": "华润微",
+      "year": 2025,
+      "pages": 226,
+      "raw_tables": 281,
+      "text_chunks": 315,
+      "table_chunks": 290,
+      "total_chunks": 605,
+      "elapsed_sec": 15.44
+    },
+    {
+      "code": "002049",
+      "company": "紫光国微",
+      "year": 2025,
+      "pages": 181,
+      "raw_tables": 221,
+      "text_chunks": 265,
+      "table_chunks": 247,
+      "total_chunks": 512,
+      "elapsed_sec": 17.43
+    },
+    {
+      "code": "688072",
+      "company": "拓荆科技",
+      "year": 2025,
+      "pages": 278,
+      "raw_tables": 313,
+      "text_chunks": 366,
+      "table_chunks": 324,
+      "total_chunks": 690,
+      "elapsed_sec": 16.65
+    }
+  ]
+}

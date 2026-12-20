@@ -1,0 +1,7 @@
+{
+  "embedding_model": "bge-m3",
+  "embedding_backend": "ollama_gpu",
+  "embedding_dim": 1024,
+  "num_chunks": 7500,
+  "build_time_sec": 199.77
+}

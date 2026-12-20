@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# 大体量二进制原始财报 PDF 与向量索引缓存（可通过脚本一键复现）
+data/raw_pdfs/*.pdf
+data/raw_pdfs/*.tmp
+data/parsed/chunks.jsonl
+data/index/faiss.index
+data/index/bm25.pkl
+data/index/embeddings.npy
+data/index/chunks_meta.json
